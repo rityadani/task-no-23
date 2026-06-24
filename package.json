@@ -1,0 +1,29 @@
+{
+  "name": "taskkkk-23",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start:core": "node core/index.js",
+    "start:sarathi": "node sarathi/index.js",
+    "start:executer": "node executer/index.js",
+    "start:pravah": "node pravah/index.js",
+    "start:all": "concurrently \"npm run start:core\" \"npm run start:sarathi\" \"npm run start:executer\" \"npm run start:pravah\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "body-parser": "^2.3.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "node-fetch": "^2.7.0",
+    "uuid": "^14.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}

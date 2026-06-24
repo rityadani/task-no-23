@@ -1,0 +1,65 @@
+
+version: '3.8'
+
+services:
+  core:
+    build:
+      context: .
+      dockerfile: Dockerfile.core
+    ports:
+      - "3000:3000"
+    environment:
+      - SARATHI_URL=http://sarathi:3001
+    depends_on:
+      - sarathi
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  sarathi:
+    build:
+      context: .
+      dockerfile: Dockerfile.sarathi
+    ports:
+      - "3001:3001"
+    environment:
+      - EXECUTER_URL=http://executer:3002
+      - PRAVAH_URL=http://pravah:3003
+    depends_on:
+      - executer
+      - pravah
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  executer:
+    build:
+      context: .
+      dockerfile: Dockerfile.executer
+    ports:
+      - "3002:3002"
+    environment:
+      - PRAVAH_URL=http://pravah:3003
+    depends_on:
+      - pravah
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pravah:
+    build:
+      context: .
+      dockerfile: Dockerfile.pravah
+    ports:
+      - "3003:3003"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

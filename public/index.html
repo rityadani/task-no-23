@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pravah Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pravah Dashboard</h1>
+            <p>Deterministic Enforcement & Replay-Safe Observability</p>
+        </header>
+
+        <div class="status-grid">
+            <div class="status-card" id="core-status">
+                <h3>Core</h3>
+                <div class="status-indicator loading"></div>
+                <p class="status-text">Checking...</p>
+            </div>
+            <div class="status-card" id="sarathi-status">
+                <h3>Sarathi</h3>
+                <div class="status-indicator loading"></div>
+                <p class="status-text">Checking...</p>
+            </div>
+            <div class="status-card" id="executer-status">
+                <h3>Executer</h3>
+                <div class="status-indicator loading"></div>
+                <p class="status-text">Checking...</p>
+            </div>
+            <div class="status-card" id="pravah-status">
+                <h3>Pravah</h3>
+                <div class="status-indicator loading"></div>
+                <p class="status-text">Checking...</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Trace Reconstruction</h2>
+            <div class="trace-lookup">
+                <input type="text" id="trace-id-input" placeholder="Enter Trace ID">
+                <button id="lookup-btn">Lookup Trace</button>
+            </div>
+            <div id="trace-result" class="trace-result"></div>
+        </div>
+
+        <div class="section">
+            <h2>Recent Events</h2>
+            <div id="events-list" class="events-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
